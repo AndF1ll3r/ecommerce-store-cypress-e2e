@@ -1,6 +1,3 @@
-# ecommerce-store-cypress-e2e
-Automação de testes End-to-End (E2E) com Cypress para fluxos de uma loja virtual (e-commerce), validando navegação, busca de produtos, carrinho e checkout.
-
 # E-commerce Store — Cypress E2E Automation
 
 Projeto de automação de testes End-to-End (E2E) desenvolvido com **Cypress** para validar os principais fluxos de usuário em uma aplicação de e-commerce.
