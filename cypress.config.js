@@ -5,7 +5,7 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       // implement node event listeners here
     },
-    // URL base do Hub de Leitura (o sistema precisa estar rodando com npm start)
+    // URL base da Loja (o sistema precisa estar rodando com npm start)
     baseUrl: 'http://localhost:3000',
   },
 })

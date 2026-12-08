@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker'
 import { sel } from '../support/seletores'
 
-describe('Cadastro e login no Hub de Leitura', () => {
+describe('Cadastro e login na Loja', () => {
   it('cadastra um novo usuário e entra com a mesma conta', () => {
     const usuario = {
       nome: faker.person.fullName(),

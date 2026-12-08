@@ -1,6 +1,6 @@
-// Seletores dos elementos do Hub de Leitura, todos em um único lugar.
+// Seletores dos elementos da Loja, todos em um único lugar.
 //
-// COMO PREENCHER: com o Hub de Leitura rodando, abra o Cypress (npx cypress open),
+// COMO PREENCHER: com a Loja rodando, abra o Cypress (npx cypress open),
 // rode um teste, use o botão de alvo (ícone de mira) no elemento e copie o seletor
 // (o que fica dentro do cy.get('...')). Cole aqui entre as aspas.
 //

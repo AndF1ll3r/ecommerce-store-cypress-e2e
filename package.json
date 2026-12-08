@@ -1,7 +1,7 @@
 {
   "name": "loja-cypress-e2e",
   "version": "1.0.0",
-  "description": "Testes automatizados end-to-end (E2E) do Hub de Leitura com Cypress",
+  "description": "Testes automatizados end-to-end (E2E) da Loja com Cypress",
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run"

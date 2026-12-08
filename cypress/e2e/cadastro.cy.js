@@ -2,7 +2,7 @@
 import { faker } from '@faker-js/faker'
 import { sel } from '../support/seletores'
 
-describe('Funcionalidade Cadastro no Hub de Leitura', () => {
+describe('Funcionalidade Cadastro na Loja', () => {
   beforeEach(() => {
     cy.visit('/register.html')
   })

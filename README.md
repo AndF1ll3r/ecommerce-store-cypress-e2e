@@ -1,6 +1,6 @@
 # loja-cypress-e2e
 
-Testes automatizados end-to-end (E2E) do **Hub de Leitura** com **Cypress**, feitos a partir das aulas do módulo de automação (EBAC).
+Testes automatizados end-to-end (E2E) da **Loja** com **Cypress**, feitos a partir das aulas do módulo de automação (EBAC).
 
 ## O que tem aqui
 
@@ -15,7 +15,7 @@ Testes automatizados end-to-end (E2E) do **Hub de Leitura** com **Cypress**, fei
 
 ## Como rodar
 
-1. Deixe o **Hub de Leitura** no ar, em um terminal: clone a [aplicação Hub de Leitura](https://github.com/fabioaraujoqa/hub-de-leitura), execute `npm install` na pasta da aplicação e inicie com `npm start`. A URL padrão é `http://localhost:3000`.
+1. Deixe a **Loja** no ar, em um terminal: clone a [aplicaçãa Loja](https://github.com/fabioaraujoqa/hub-de-leitura), execute `npm install` na pasta da aplicação e inicie com `npm start`. A URL padrão é `http://localhost:3000`.
 2. Em outro terminal, na pasta deste projeto, instale as dependências com `npm ci`.
 3. Execute o desafio em modo headless:
 
