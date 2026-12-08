@@ -15,7 +15,7 @@ Testes automatizados end-to-end (E2E) da **Loja** com **Cypress**, feitos a part
 
 ## Como rodar
 
-1. Deixe a **Loja** no ar, em um terminal: clone a [aplicaçãa Loja](https://github.com/fabioaraujoqa/hub-de-leitura), execute `npm install` na pasta da aplicação e inicie com `npm start`. A URL padrão é `http://localhost:3000`.
+1. Deixe a **Loja** no ar, em um terminal: clone a [aplicação da Loja](https://github.com/fabioaraujoqa/hub-de-leitura), execute `npm install` na pasta da aplicação e inicie com `npm start`. A URL padrão é `http://localhost:3000`.
 2. Em outro terminal, na pasta deste projeto, instale as dependências com `npm ci`.
 3. Execute o desafio em modo headless:
 
