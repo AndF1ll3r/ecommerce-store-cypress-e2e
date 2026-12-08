@@ -11,13 +11,7 @@ describe('Funcionalidade Cadastro no Hub de Leitura', () => {
     // Date.now() muda a cada milissegundo, então o e-mail é único a cada execução
     let email = `teste${Date.now()}@teste.com`
 
-    cy.get(sel('cadastro.nome')).type('Seu Nome')
-    cy.get(sel('cadastro.email')).type(email)
-    cy.get(sel('cadastro.telefone')).type('11999999999')
-    cy.get(sel('cadastro.senha')).type('Teste@123')
-    cy.get(sel('cadastro.confirmarSenha')).type('Teste@123')
-    cy.get(sel('cadastro.termos')).check()
-    cy.get(sel('cadastro.botaoCriarConta')).click()
+    cy.cadastrarUsuario({ nome: 'Seu Nome', email, telefone: '11999999999', senha: 'Teste@123' })
     // resultado esperado
     cy.url().should('include', 'dashboard')
   })
@@ -26,13 +20,7 @@ describe('Funcionalidade Cadastro no Hub de Leitura', () => {
     let nome = faker.person.fullName()
     let email = faker.internet.email()
 
-    cy.get(sel('cadastro.nome')).type(nome)
-    cy.get(sel('cadastro.email')).type(email)
-    cy.get(sel('cadastro.telefone')).type('11999999999')
-    cy.get(sel('cadastro.senha')).type('Teste@123')
-    cy.get(sel('cadastro.confirmarSenha')).type('Teste@123')
-    cy.get(sel('cadastro.termos')).check()
-    cy.get(sel('cadastro.botaoCriarConta')).click()
+    cy.cadastrarUsuario({ nome, email, telefone: '11999999999', senha: 'Teste@123' })
     // resultado esperado
     cy.url().should('include', 'dashboard')
     cy.get(sel('cadastro.usuarioDashboard')).should('contain', nome)

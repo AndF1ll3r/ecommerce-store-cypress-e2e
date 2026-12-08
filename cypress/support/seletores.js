@@ -17,14 +17,19 @@ export const seletores = {
     alerta: '', // container que mostra as mensagens de sucesso e de erro
   },
   cadastro: {
-    nome: '',
-    email: '',
-    telefone: '',
-    senha: '',
-    confirmarSenha: '',
-    termos: '',
-    botaoCriarConta: '',
-    usuarioDashboard: '', // onde aparece "Olá, nome" no dashboard
+    nome: '#name',
+    email: '#email',
+    telefone: '#phone',
+    senha: '#password',
+    confirmarSenha: '#confirm-password',
+    termos: '#terms-agreement',
+    botaoCriarConta: '#register-btn',
+    usuarioDashboard: '#user-name',
+  },
+  login: {
+    email: '#email',
+    senha: '#password',
+    botaoEntrar: '#login-btn',
   },
   catalogo: {
     botaoAdicionarCesta: '.btn-primary', // classe citada na aula; confira no seu sistema
