@@ -1,0 +1,118 @@
+name: Cypress • Loja E2E
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loja:
+    name: Cadastro, catálogo, contato e login
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    outputs:
+      site: ${{ steps.site.outcome }}
+    steps:
+      - name: Baixar o projeto de testes
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Baixar a aplicação do Hub de Leitura
+        uses: actions/checkout@v5
+        with:
+          repository: EBAC-QE/hub-de-leitura-integrado
+          ref: 5b69f92b763e50e3404778fb56c9c359793d37cb
+          path: hub-api
+          persist-credentials: false
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            hub-api/package-lock.json
+
+      - name: Instalar dependências
+        run: |
+          npm ci
+          npm ci --prefix hub-api
+
+      - name: Iniciar a aplicação e rodar os testes
+        env:
+          PORT: '3000'
+          CYPRESS_BASE_URL: http://localhost:3000/
+        run: |
+          npm start --prefix hub-api > "$RUNNER_TEMP/hub-api.log" 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 2 "${CYPRESS_BASE_URL}api/books?limit=1" > /dev/null; then
+              npm run cy:run -- --reporter junit --reporter-options "mochaFile=reports/junit-[hash].xml,toConsole=true"
+              exit $?
+            fi
+            if ! kill -0 "$api_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          echo "A aplicação não respondeu na porta $PORT."
+          exit 1
+
+      - name: Mostrar log da aplicação em caso de falha
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/hub-api.log" ]; then
+            cat "$RUNNER_TEMP/hub-api.log"
+          fi
+
+      - name: Guardar relatórios e evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-e2e
+          path: |
+            reports/*.xml
+            cypress/screenshots/
+            cypress/videos/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Gerar relatório HTML
+        if: always()
+        run: python3 scripts/report.py
+
+      - name: Preparar site
+        if: always() && hashFiles('public/index.html') != ''
+        id: site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+          retention-days: 14
+
+  publicar:
+    needs: loja
+    if: >-
+      !cancelled() && needs.loja.outputs.site == 'success' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ci-pages')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar resultados no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

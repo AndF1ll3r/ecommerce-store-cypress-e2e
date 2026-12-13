@@ -1,20 +1,11 @@
-// Seletores dos elementos da Loja, todos em um único lugar.
-//
-// COMO PREENCHER: com a Loja rodando, abra o Cypress (npx cypress open),
-// rode um teste, use o botão de alvo (ícone de mira) no elemento e copie o seletor
-// (o que fica dentro do cy.get('...')). Cole aqui entre as aspas.
-//
-// Dica: se o seletor mostrado for gigante, prefira um id, um data-test ou uma
-// classe curta (inspecione o elemento com o botão direito, Inspect Element).
-
 export const seletores = {
   contato: {
-    nome: '',
-    email: '',
-    assunto: '',
-    mensagem: '',
-    botaoEnviar: '',
-    alerta: '', // container que mostra as mensagens de sucesso e de erro
+    nome: '#name',
+    email: '#email',
+    assunto: '#subject',
+    mensagem: '#message',
+    botaoEnviar: '#btn-submit',
+    alerta: '#alert-container', // container que mostra as mensagens de sucesso e de erro
   },
   cadastro: {
     nome: '#name',
@@ -32,10 +23,11 @@ export const seletores = {
     botaoEntrar: '#login-btn',
   },
   catalogo: {
-    botaoAdicionarCesta: '.btn-primary', // classe citada na aula; confira no seu sistema
-    contadorCesta: '',
-    alerta: '', // container global de mensagens (Global Alert Container)
-    adicionarCestaDetalhes: '', // botão "Add to cart" na página do livro
+    botaoAdicionarCesta: '.add-to-cart',
+    contadorCesta: '#cart-count',
+    alerta: '#global-alert-container',
+    alertaDetalhes: '#alert-container',
+    adicionarCestaDetalhes: '#add-to-cart-btn', // botão "Add to cart" na página do livro
   },
 }
 

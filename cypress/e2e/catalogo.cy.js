@@ -2,7 +2,7 @@
 import { sel } from '../support/seletores'
 
 // Use a URL da página de catálogo como aparece no seu navegador
-const PAGINA_CATALOGO = '/catalogo.html'
+const PAGINA_CATALOGO = '/catalog.html'
 
 describe('Funcionalidade Catálogo de Livros', () => {
   beforeEach(() => {
@@ -11,6 +11,9 @@ describe('Funcionalidade Catálogo de Livros', () => {
 
   it('Deve clicar em todos os botões adicionar à cesta', () => {
     cy.get(sel('catalogo.botaoAdicionarCesta')).click({ multiple: true })
+    cy.get(sel("catalogo.botaoAdicionarCesta")).its("length").then(total => {
+      cy.get(sel("catalogo.contadorCesta")).should("have.text", String(total))
+    })
   })
 
   it('Deve clicar no primeiro botão adicionar à cesta', () => {
@@ -37,11 +40,14 @@ describe('Funcionalidade Catálogo de Livros', () => {
     cy.get(sel('catalogo.alerta')).should('contain', 'A Metamorfose')
   })
 
-  it('Deve clicar no nome do livro e direcionar para a tela do livro', () => {
-    cy.contains('Dom Casmurro').click()
+  it('Deve acessar o link pelo nome do livro e direcionar para a tela do livro', () => {
+    cy.contains('.card-title a', 'Dom Casmurro')
+      .should('be.visible')
+      .should('have.attr', 'href', '/book-details.html?id=1')
+      .then(href => cy.visit(href))
     cy.url().should('include', 'book-details')
     cy.get(sel('catalogo.adicionarCestaDetalhes')).click()
     // resultado esperado
-    cy.get(sel('catalogo.alerta')).should('contain', 'Livro adicionado à cesta com sucesso')
+    cy.get(sel('catalogo.alertaDetalhes')).should('contain', 'Livro adicionado à cesta com sucesso')
   })
 })

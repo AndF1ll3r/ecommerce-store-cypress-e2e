@@ -23,7 +23,7 @@ describe('Funcionalidade Contato', () => {
     cy.get(sel('contato.mensagem')).type('mensagem de teste')
     cy.get(sel('contato.botaoEnviar')).click()
     // resultado esperado
-    cy.get(sel('contato.alerta')).should('contain', 'Por favor, preencha o campo nome')
+    cy.get(sel('contato.alerta')).should('contain', 'Por favor, preencha o campo Nome')
   })
 
   it('Deve validar mensagem de erro ao enviar sem preencher o e-mail', () => {
@@ -33,7 +33,7 @@ describe('Funcionalidade Contato', () => {
     cy.get(sel('contato.mensagem')).type('mensagem de teste')
     cy.get(sel('contato.botaoEnviar')).click()
     // resultado esperado
-    cy.get(sel('contato.alerta')).should('contain', 'e-mail')
+    cy.get(sel('contato.alerta')).should('contain', 'E-mail')
   })
 
   it('Deve validar mensagem de erro ao enviar sem selecionar o assunto', () => {
@@ -43,7 +43,7 @@ describe('Funcionalidade Contato', () => {
     cy.get(sel('contato.mensagem')).type('mensagem de teste')
     cy.get(sel('contato.botaoEnviar')).click()
     // resultado esperado
-    cy.get(sel('contato.alerta')).should('contain', 'Por favor, selecione um assunto')
+    cy.get(sel('contato.alerta')).should('contain', 'Por favor, selecione o Assunto')
   })
 
   it('Deve validar mensagem de erro ao enviar sem preencher a mensagem', () => {
@@ -53,6 +53,6 @@ describe('Funcionalidade Contato', () => {
     cy.get(sel('contato.mensagem')).clear()
     cy.get(sel('contato.botaoEnviar')).click()
     // resultado esperado
-    cy.get(sel('contato.alerta')).should('contain', 'Por favor, escreva sua mensagem')
+    cy.get(sel('contato.alerta')).should('contain', 'Por favor, escreva sua Mensagem')
   })
 })
