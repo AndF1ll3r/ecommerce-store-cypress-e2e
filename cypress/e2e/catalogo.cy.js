@@ -43,7 +43,8 @@ describe('Funcionalidade Catálogo de Livros', () => {
   it('Deve acessar o link pelo nome do livro e direcionar para a tela do livro', () => {
     cy.contains('.card-title a', 'Dom Casmurro')
       .should('be.visible')
-      .should('have.attr', 'href', '/book-details.html?id=1')
+      .invoke('attr', 'href')
+      .should('eq', '/book-details.html?id=1')
       .then(href => cy.visit(href))
     cy.url().should('include', 'book-details')
     cy.get(sel('catalogo.adicionarCestaDetalhes')).click()
